@@ -38,7 +38,7 @@ const structuredData = {
           </h1>
           <p class="hero-en">{site.englishTagline}</p>
           <p class="hero-intro">
-            三位來自不同地方、擁有不同生活背景的音樂愛好者，因薩克斯風相遇，在共同的呼吸與傾聽中，慢慢塑造屬於彼此的室內樂聲音。
+            由一位深耕演奏與教學的音樂工作者，與兩位在正職生活之外持續投入音樂的團員組成。三人從教學相遇走向室內樂夥伴，在不同起點之間練習傾聽，慢慢塑造屬於洄想的共同聲音。
           </p>
           <div class="hero-actions">
             <a class="button" href="#about">認識洄想</a>
@@ -80,13 +80,10 @@ const structuredData = {
           <div class="about-copy" data-reveal>
             <p>
               「洄想」的英文名稱 <strong>Flowence</strong>，由 <strong>Flow</strong> 與
-              <strong>Reminiscence</strong> 融合而成。
+              <strong>Reminiscence</strong> 融合而成：前者象徵聲音、時間與情感的流動；後者代表記憶、回望與曾被觸動的片刻。
             </p>
             <p>
-              Flow，象徵聲音、時間與情感的流動；Reminiscence，代表記憶、回望與曾經被觸動的片刻。
-            </p>
-            <p>
-              音樂帶著曾經的感受向前流動，也可能在某段旋律響起時，讓被遺忘的記憶再次回返。
+              對洄想而言，音樂不是停駐的回憶。它帶著曾經的感受向前，也在某段旋律響起時，讓被遺忘的記憶再次回返。
             </p>
           </div>
         </div>
@@ -104,42 +101,15 @@ const structuredData = {
           </div>
           <div class="story-copy" data-reveal>
             <p>
-              洄想始於黃建益老師與兩位學生的相遇。三個人來自不同地方，擁有不同的職業、生活背景與人生軌跡，卻因為對薩克斯風共同的喜愛而聚在一起。
+              洄想始於黃建益與兩位學生的教學相遇。林奇蓉自 2023 年上半年起跟隨黃建益學習；郭品成自 2023 年下半年開始接觸薩克斯風，並於 2026 年 6 月加入他的課堂。
             </p>
             <p>
-              三位團員都喜愛並擁有上低音薩克斯風。那份低沉、溫暖而富有包覆感的音色，成為彼此最初的共同語言，也成為洄想獨特的聲音記憶。
+              林奇蓉與郭品成都在音樂之外有自己的正職工作。三個人帶著不同的生活節奏、音樂經驗與人生軌跡走進排練，在有限時間裡持續練習、傾聽與磨合。
             </p>
             <p>
-              從課堂中的指導與學習，到排練室裡的磨合與傾聽，原本的師生關係逐漸延伸為室內樂夥伴。
+              三人都對上低音薩克斯風低沉、溫暖而富有包覆感的音色情有獨鍾。從課堂中的指導與學習，到排練室裡的彼此回應，原本的師生關係逐漸延伸為室內樂夥伴，也成為洄想最初的共同語言。
             </p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="philosophy" class="section section--layer philosophy" aria-labelledby="philosophy-title">
-      <div class="philosophy-lines" aria-hidden="true"><FlowLines /></div>
-      <div class="site-shell">
-        <p class="section-label" data-reveal>Sound Philosophy</p>
-        <div class="philosophy-heading">
-          <h2 id="philosophy-title" class="display-title" data-reveal>在呼吸之間，找到<em>共同的聲音</em></h2>
-          <p class="lead" data-reveal>
-            室內樂不只是幾個人同時演奏，而是在每一次進入與留白中，持續聽見彼此。
-          </p>
-        </div>
-        <div class="philosophy-list">
-          {
-            philosophies.map((item) => (
-              <article data-reveal>
-                <span class="philosophy-number">{item.number}</span>
-                <div>
-                  <p class="philosophy-en">{item.englishTitle}</p>
-                  <h3>{item.title}</h3>
-                  <p>{item.description}</p>
-                </div>
-              </article>
-            ))
-          }
         </div>
       </div>
     </section>
@@ -165,7 +135,10 @@ const structuredData = {
                     <span>{member.englishName}</span>
                   </h3>
                   <p class="member-role">{member.role}</p>
-                  <p class="member-instruments">{member.instruments}</p>
+                  <p class="member-instruments">
+                    <span>使用樂器</span>
+                    {member.instruments}
+                  </p>
                 </div>
                 <div class="member-description">
                   {member.description.map((paragraph) => <p>{paragraph}</p>)}
@@ -175,8 +148,35 @@ const structuredData = {
           }
         </div>
         <p class="member-note" data-reveal>
-          演奏聲部與完整簡介，將由團員本人確認後更新。
+          本頁使用樂器與人物介紹已完成初步查證，仍為編輯初稿，待團員本人覆核後調整。
         </p>
+      </div>
+    </section>
+
+    <section id="philosophy" class="section section--layer philosophy" aria-labelledby="philosophy-title">
+      <div class="philosophy-lines" aria-hidden="true"><FlowLines /></div>
+      <div class="site-shell">
+        <p class="section-label" data-reveal>Sound Philosophy</p>
+        <div class="philosophy-heading">
+          <h2 id="philosophy-title" class="display-title" data-reveal>在呼吸之間，找到<em>共同的聲音</em></h2>
+          <p class="lead" data-reveal>
+            三個人帶著不同的音樂養成、生活節奏與演奏經驗進入排練。共同聲音不是抹平差異，而是在每一次進入與留白中，找到彼此可以呼吸的位置。
+          </p>
+        </div>
+        <div class="philosophy-list">
+          {
+            philosophies.map((item) => (
+              <article data-reveal>
+                <span class="philosophy-number">{item.number}</span>
+                <div>
+                  <p class="philosophy-en">{item.englishTitle}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
       </div>
     </section>
 
@@ -186,7 +186,7 @@ const structuredData = {
         <p class="section-label">Contact</p>
         <h2 id="contact-title" class="display-title">讓下一段聲音，<em>從一次相遇開始</em></h2>
         <p class="lead">
-          關於演出、藝文交流、品牌活動、校園合作或其他提案，歡迎留下訊息與洄想聯繫。
+          關於演出邀約、藝文交流、品牌活動、校園合作或其他提案，請留下合作內容與聯絡方式，我們會在確認後回覆。
         </p>
         {
           site.googleFormUrl ? (
@@ -196,7 +196,7 @@ const structuredData = {
               target="_blank"
               rel="noopener noreferrer"
             >
-              開啟聯絡表單
+              洽詢演出與合作
               <span aria-hidden="true">↗</span>
             </a>
           ) : (
@@ -204,7 +204,7 @@ const structuredData = {
           )
         }
         <p class="privacy-note">
-          表單由 Google Forms 提供。送出前可查看其資料處理說明；本站不蒐集不必要的電話與地址。
+          表單由 Google Forms 提供；所填資料僅用於評估與回覆合作提案。
         </p>
       </div>
     </section>
@@ -627,6 +627,15 @@ const structuredData = {
     color: var(--color-muted);
     font-size: 0.88rem;
     line-height: 1.7;
+  }
+
+  .member-instruments span {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
   }
 
   .member-description p {
