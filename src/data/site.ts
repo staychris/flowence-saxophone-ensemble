@@ -46,13 +46,15 @@ export const members = [
   {
     number: "01",
     name: "黃建益",
-    role: "音樂指導・團員",
+    englishName: "Johnny",
+    role: "團長",
     description:
       "以教師與合奏者的雙重角色，帶領團隊從演奏技巧走向彼此傾聽的室內樂合作。",
   },
   {
     number: "02",
     name: "林奇蓉",
+    englishName: "Chelsea",
     role: "團員",
     description:
       "帶著不同的生活與職業經驗走入音樂，在合奏中尋找個人聲音與整體平衡。",
@@ -60,6 +62,7 @@ export const members = [
   {
     number: "03",
     name: "郭品成",
+    englishName: "Chris",
     role: "團員",
     description:
       "因對薩克斯風與室內樂的喜愛投入合奏，與團員共同探索聲部之間的呼吸、音色與共鳴。",

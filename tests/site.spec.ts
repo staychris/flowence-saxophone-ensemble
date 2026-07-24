@@ -21,6 +21,18 @@ test("聯絡入口連至已發布的 Google 表單", async ({ page }) => {
   );
 });
 
+test("團員英文名、角色與待確認說明正確", async ({ page }) => {
+  await page.goto("/");
+
+  const memberCards = page.locator("#members .member-list article");
+  await expect(memberCards.nth(0)).toContainText("黃建益Johnny團長");
+  await expect(memberCards.nth(1)).toContainText("林奇蓉Chelsea團員");
+  await expect(memberCards.nth(2)).toContainText("郭品成Chris團員");
+  await expect(page.locator(".member-note")).toHaveText(
+    "演奏聲部與完整簡介，將由團員本人確認後更新。",
+  );
+});
+
 test("頁面沒有水平溢出", async ({ page }) => {
   await page.goto("/");
 
@@ -60,6 +72,32 @@ test("常見手機寬度的主要內容不超出視窗", async ({ page }) => {
       );
 
     expect(violations, `${width}px 視窗存在內容裁切`).toEqual([]);
+  }
+});
+
+test("平板與桌機的 Hero 按鈕不遮擋直排 Scroll", async ({ page }) => {
+  for (const width of [768, 1024, 1440, 2048]) {
+    await page.setViewportSize({ width, height: 1152 });
+    await page.goto("/");
+
+    const spacing = await page.evaluate(() => {
+      const actions = document.querySelector<HTMLElement>(".hero-actions");
+      const scrollCue = document.querySelector<HTMLElement>(".scroll-cue");
+      if (!actions || !scrollCue) return null;
+
+      const actionsBounds = actions.getBoundingClientRect();
+      const scrollBounds = scrollCue.getBoundingClientRect();
+      return {
+        actionsLeft: actionsBounds.left,
+        scrollRight: scrollBounds.right,
+      };
+    });
+
+    expect(spacing, `${width}px 缺少 Hero 操作區或 Scroll 提示`).not.toBeNull();
+    expect(
+      spacing!.actionsLeft - spacing!.scrollRight,
+      `${width}px 的按鈕與 Scroll 提示間距不足`,
+    ).toBeGreaterThanOrEqual(24);
   }
 });
 
