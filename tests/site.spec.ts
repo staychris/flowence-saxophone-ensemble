@@ -32,6 +32,37 @@ test("頁面沒有水平溢出", async ({ page }) => {
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
 });
 
+test("常見手機寬度的主要內容不超出視窗", async ({ page }) => {
+  for (const width of [320, 375, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+
+    const violations = await page
+      .locator(".header-inner, .hero-copy, #hero-title, .hero-intro, .hero-actions, .hero-symbol")
+      .evaluateAll((elements) =>
+        elements.flatMap((element) => {
+          const bounds = element.getBoundingClientRect();
+          const tolerance = 1;
+          return bounds.left < -tolerance || bounds.right > window.innerWidth + tolerance
+            ? [
+                {
+                  element:
+                    element.id ||
+                    element.className ||
+                    element.tagName.toLocaleLowerCase(),
+                  left: bounds.left,
+                  right: bounds.right,
+                  viewport: window.innerWidth,
+                },
+              ]
+            : [];
+        }),
+      );
+
+    expect(violations, `${width}px 視窗存在內容裁切`).toEqual([]);
+  }
+});
+
 test("首頁沒有 WCAG AA 自動檢測違規", async ({ page }) => {
   await page.goto("/");
 

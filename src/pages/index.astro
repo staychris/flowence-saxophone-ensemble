@@ -4,7 +4,7 @@ import FlowLines from "../components/FlowLines.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import { members, philosophies, site } from "../data/site";
 import { Image } from "astro:assets";
-import originalLogo from "../assets/brand/flowence-saxophone-ensemble_Original_logo.png";
+import productionLogo from "../assets/brand/flowence-saxophone-ensemble_logo.png";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@ const structuredData = {
           <div class="logo-frame">
             <Image
               class="hero-logo"
-              src={originalLogo}
+              src={productionLogo}
               alt=""
               width={560}
               height={560}
@@ -288,6 +288,8 @@ const structuredData = {
   .hero-copy {
     position: relative;
     z-index: 2;
+    min-width: 0;
+    max-width: 100%;
   }
 
   .hero h1 {
@@ -758,11 +760,19 @@ const structuredData = {
     }
 
     .hero h1 {
-      font-size: clamp(2.85rem, 14vw, 4.5rem);
+      max-width: 100%;
+      font-size: clamp(2.45rem, 11.5vw, 3rem);
+      letter-spacing: 0;
+    }
+
+    .hero-line {
+      white-space: normal;
     }
 
     .hero-intro {
+      width: 100%;
       max-width: 31rem;
+      overflow-wrap: anywhere;
     }
 
     .hero-actions {

@@ -23,7 +23,7 @@ const background = Buffer.from(`
 const logo = await sharp(
   fileURLToPath(
     new URL(
-      "../src/assets/brand/flowence-saxophone-ensemble_Original_logo.png",
+      "../src/assets/brand/flowence-saxophone-ensemble_logo.png",
       import.meta.url,
     ),
   ),

@@ -98,7 +98,11 @@ button {
 }
 
 .site-shell {
-  width: min(100% - (var(--page-gutter) * 2), var(--content-max));
+  width: min(
+    100% - max(var(--page-gutter), env(safe-area-inset-left, 0px)) -
+      max(var(--page-gutter), env(safe-area-inset-right, 0px)),
+    var(--content-max)
+  );
   margin-inline: auto;
 }
 
