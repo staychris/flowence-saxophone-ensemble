@@ -7,7 +7,7 @@ export const site = {
   description:
     "洄想薩克斯風室內樂團由黃建益、林奇蓉與郭品成組成。三位來自不同背景的音樂愛好者，因薩克斯風相遇，以流動、傾聽與共鳴，探索屬於彼此的室內樂聲音。",
   googleFormUrl:
-    import.meta.env.PUBLIC_GOOGLE_FORM_URL ??
+    import.meta.env.PUBLIC_GOOGLE_FORM_URL ||
     "https://docs.google.com/forms/d/e/1FAIpQLScAEOtOnKO_8GIiDcWy4I1MJoJA7q3oZHLdOTA68liUGgVyWg/viewform",
 } as const;
 

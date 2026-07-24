@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.1] - 2026-07-24
+
+### Fixed
+
+- 修正 GitHub Pages 子路徑下的 Favicon 與 Open Graph 圖片網址。
+- 修正 `robots.txt` 的 Sitemap 專案路徑。
+- 避免空的 Repository 變數覆蓋 Google Forms 公開網址。
+
 ## [0.1.0] - 2026-07-24
 
 ### Added
