@@ -33,6 +33,7 @@
 ## 視覺
 
 - 原始視覺依據：`src/assets/brand/flowence-saxophone-ensemble_Original_logo.png`。
+- 網站正式素材：`src/assets/brand/flowence-saxophone-ensemble_logo.png`，已移除右下角生成工具標記，其餘構圖不變。
 - 所有網站、社群圖與後續素材均以原始 Logo 的深黑材質、舊金線稿、薩克斯風、交織流線與古典字體為發展基礎。
 - 深色背景、暖色金屬、大量留白、真實互動與安靜專注感。
 - 輔助流線取自水流、聲波、呼吸、五線譜與記憶軌跡。
