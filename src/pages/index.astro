@@ -327,9 +327,21 @@ const structuredData = {
   }
 
   .hero-actions {
+    position: relative;
     display: flex;
+    isolation: isolate;
     gap: 0.9rem;
     margin-top: 2.25rem;
+  }
+
+  .hero-actions::before {
+    position: absolute;
+    z-index: -1;
+    inset: -0.55rem;
+    background: var(--color-ink);
+    box-shadow: 0 0 1.25rem 1rem var(--color-ink);
+    content: "";
+    pointer-events: none;
   }
 
   .hero-symbol {
