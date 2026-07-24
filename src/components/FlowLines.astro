@@ -1,0 +1,45 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<svg
+  class:list={["flow-lines", className]}
+  viewBox="0 0 1000 680"
+  fill="none"
+  aria-hidden="true"
+  preserveAspectRatio="xMidYMid slice"
+>
+  <g stroke="currentColor">
+    <path d="M-30 490C173 340 289 653 518 462C700 311 762 395 1030 194" />
+    <path d="M-33 515C173 365 292 677 521 487C704 335 766 419 1034 219" />
+    <path d="M-38 540C170 391 292 703 524 512C708 361 770 444 1038 244" />
+    <path d="M-42 566C168 416 293 728 527 538C712 387 773 470 1043 270" />
+    <path d="M-46 592C166 442 294 754 530 564C716 413 777 496 1047 296" />
+    <path d="M-51 618C163 469 294 780 532 591C720 439 781 523 1051 323" />
+    <path d="M-55 644C161 495 295 806 535 617C724 466 785 549 1055 349" />
+    <path d="M-59 670C159 521 296 832 538 643C728 492 789 575 1059 375" />
+    <path d="M-63 696C157 547 297 858 541 669C732 518 793 601 1063 401" />
+    <path d="M-67 722C155 573 298 884 544 695C736 544 797 627 1067 427" />
+    <path d="M-71 748C153 599 299 910 547 721C740 570 801 653 1071 453" />
+  </g>
+</svg>
+
+<style>
+  .flow-lines {
+    display: block;
+    width: 100%;
+    height: 100%;
+    color: var(--color-brass);
+    opacity: 0.2;
+    pointer-events: none;
+  }
+
+  path {
+    vector-effect: non-scaling-stroke;
+    stroke-width: 1;
+  }
+</style>

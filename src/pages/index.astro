@@ -1,0 +1,822 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import FlowLines from "../components/FlowLines.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import { members, philosophies, site } from "../data/site";
+import { Image } from "astro:assets";
+import originalLogo from "../assets/brand/flowence-saxophone-ensemble_Original_logo.png";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  name: site.name,
+  alternateName: site.englishName,
+  description: site.description,
+  member: members.map((member) => ({
+    "@type": "Person",
+    name: member.name,
+  })),
+};
+---
+
+<BaseLayout>
+  <SiteHeader />
+
+  <main id="main-content">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-lines" aria-hidden="true">
+        <FlowLines />
+      </div>
+      <div class="site-shell hero-grid">
+        <div class="hero-copy" data-reveal>
+          <p class="eyebrow">{site.englishName}</p>
+          <h1 id="hero-title">
+            讓記憶，<br />
+            <span class="hero-line">在聲音裡<em>流動。</em></span>
+          </h1>
+          <p class="hero-en">{site.englishTagline}</p>
+          <p class="hero-intro">
+            三位來自不同地方、擁有不同生活背景的音樂愛好者，因薩克斯風相遇，在共同的呼吸與傾聽中，慢慢塑造屬於彼此的室內樂聲音。
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#about">認識洄想</a>
+            <a class="button button--ghost" href="#contact">聯絡合作</a>
+          </div>
+        </div>
+
+        <div class="hero-symbol" aria-hidden="true" data-reveal>
+          <span class="symbol-orbit symbol-orbit--outer"></span>
+          <span class="symbol-orbit symbol-orbit--inner"></span>
+          <div class="logo-frame">
+            <Image
+              class="hero-logo"
+              src={originalLogo}
+              alt=""
+              width={560}
+              height={560}
+              format="webp"
+              quality={88}
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+          <span class="symbol-caption">Original Brand Identity</span>
+        </div>
+      </div>
+      <a class="scroll-cue" href="#about" aria-label="向下瀏覽關於洄想">
+        <span>Scroll</span>
+      </a>
+    </section>
+
+    <section id="about" class="section about" aria-labelledby="about-title">
+      <div class="site-shell">
+        <p class="section-label" data-reveal>About Flowence</p>
+        <div class="about-grid">
+          <div data-reveal>
+            <h2 id="about-title" class="display-title">流動的記憶，<em>回返的聲音</em></h2>
+          </div>
+          <div class="about-copy" data-reveal>
+            <p>
+              「洄想」的英文名稱 <strong>Flowence</strong>，由 <strong>Flow</strong> 與
+              <strong>Reminiscence</strong> 融合而成。
+            </p>
+            <p>
+              Flow，象徵聲音、時間與情感的流動；Reminiscence，代表記憶、回望與曾經被觸動的片刻。
+            </p>
+            <p>
+              音樂帶著曾經的感受向前流動，也可能在某段旋律響起時，讓被遺忘的記憶再次回返。
+            </p>
+          </div>
+        </div>
+
+        <blockquote data-reveal>
+          <p>音樂帶著記憶向前流動，<br />又在某次共鳴中，悄悄回返。</p>
+          <cite>Flowence</cite>
+        </blockquote>
+
+        <div class="story-grid">
+          <div class="story-index" aria-hidden="true" data-reveal>03</div>
+          <div data-reveal>
+            <p class="eyebrow">Our Story</p>
+            <h3>因為音樂，我們在不同的路上相遇</h3>
+          </div>
+          <div class="story-copy" data-reveal>
+            <p>
+              洄想始於黃建益老師與兩位學生的相遇。三個人來自不同地方，擁有不同的職業、生活背景與人生軌跡，卻因為對薩克斯風共同的喜愛而聚在一起。
+            </p>
+            <p>
+              三位團員都喜愛並擁有上低音薩克斯風。那份低沉、溫暖而富有包覆感的音色，成為彼此最初的共同語言，也成為洄想獨特的聲音記憶。
+            </p>
+            <p>
+              從課堂中的指導與學習，到排練室裡的磨合與傾聽，原本的師生關係逐漸延伸為室內樂夥伴。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="philosophy" class="section section--layer philosophy" aria-labelledby="philosophy-title">
+      <div class="philosophy-lines" aria-hidden="true"><FlowLines /></div>
+      <div class="site-shell">
+        <p class="section-label" data-reveal>Sound Philosophy</p>
+        <div class="philosophy-heading">
+          <h2 id="philosophy-title" class="display-title" data-reveal>在呼吸之間，找到<em>共同的聲音</em></h2>
+          <p class="lead" data-reveal>
+            室內樂不只是幾個人同時演奏，而是在每一次進入與留白中，持續聽見彼此。
+          </p>
+        </div>
+        <div class="philosophy-list">
+          {
+            philosophies.map((item) => (
+              <article data-reveal>
+                <span class="philosophy-number">{item.number}</span>
+                <div>
+                  <p class="philosophy-en">{item.englishTitle}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="members" class="section members" aria-labelledby="members-title">
+      <div class="site-shell">
+        <p class="section-label" data-reveal>Members</p>
+        <div class="members-heading">
+          <h2 id="members-title" class="display-title" data-reveal>三種人生軌跡，<em>一次共同呼吸</em></h2>
+          <p class="lead" data-reveal>
+            每個人保留自己的性格與聲音，同時在合奏中學習呼吸、退讓與回應。
+          </p>
+        </div>
+
+        <div class="member-list">
+          {
+            members.map((member) => (
+              <article data-reveal>
+                <span class="member-number">{member.number}</span>
+                <div class="member-name">
+                  <h3>{member.name}</h3>
+                  <p>{member.role}</p>
+                </div>
+                <p class="member-description">{member.description}</p>
+              </article>
+            ))
+          }
+        </div>
+        <p class="member-note" data-reveal>
+          正式英文姓名、演奏聲部與完整簡介，將由團員本人確認後更新。
+        </p>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="contact-lines" aria-hidden="true"><FlowLines /></div>
+      <div class="site-shell contact-inner" data-reveal>
+        <p class="section-label">Contact</p>
+        <h2 id="contact-title" class="display-title">讓下一段聲音，<em>從一次相遇開始</em></h2>
+        <p class="lead">
+          關於演出、藝文交流、品牌活動、校園合作或其他提案，歡迎留下訊息與洄想聯繫。
+        </p>
+        {
+          site.googleFormUrl ? (
+            <a
+              class="button contact-button"
+              href={site.googleFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              開啟聯絡表單
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <p class="contact-status" role="status">聯絡表單連線設定中。</p>
+          )
+        }
+        <p class="privacy-note">
+          表單由 Google Forms 提供。送出前可查看其資料處理說明；本站不蒐集不必要的電話與地址。
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="site-shell footer-grid">
+      <div>
+        <p class="footer-name">{site.name}</p>
+        <p class="footer-en">{site.englishName}</p>
+      </div>
+      <p>{site.englishTagline}</p>
+      <p class="copyright">© {new Date().getFullYear()} Flowence. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</BaseLayout>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const navigation = document.querySelector<HTMLElement>("[data-navigation]");
+
+  const closeMenu = () => {
+    toggle?.setAttribute("aria-expanded", "false");
+    navigation?.classList.remove("is-open");
+  };
+
+  toggle?.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    navigation?.classList.toggle("is-open", !isOpen);
+  });
+
+  navigation?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  const updateHeader = () => header?.classList.toggle("is-scrolled", window.scrollY > 20);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealItems.forEach((item) => item.classList.add("is-visible"));
+  } else {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    revealItems.forEach((item) => observer.observe(item));
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    display: grid;
+    min-height: 100svh;
+    overflow: hidden;
+    align-items: center;
+    padding-block: 8rem 5rem;
+  }
+
+  .hero-lines {
+    position: absolute;
+    inset: 10% -10% -15% 20%;
+    transform: rotate(-4deg);
+  }
+
+  .hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(18rem, 0.75fr);
+    gap: clamp(3rem, 8vw, 8rem);
+    align-items: center;
+  }
+
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero h1 {
+    margin: 1.2rem 0 1rem;
+    font-family: var(--font-display-zh);
+    font-size: clamp(3rem, 7vw, 6.7rem);
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    line-height: 1.22;
+  }
+
+  .hero h1 em {
+    color: var(--color-gold);
+    font-style: normal;
+  }
+
+  .hero-line {
+    white-space: nowrap;
+  }
+
+  .hero-en {
+    max-width: 16ch;
+    margin: 0;
+    color: var(--color-gold);
+    font-family: var(--font-display-en);
+    font-size: clamp(1.7rem, 2.6vw, 2.7rem);
+    font-style: italic;
+    line-height: 1.08;
+  }
+
+  .hero-intro {
+    max-width: 38rem;
+    margin: 2rem 0 0;
+    color: var(--color-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 0.9rem;
+    margin-top: 2.25rem;
+  }
+
+  .hero-symbol {
+    position: relative;
+    display: grid;
+    aspect-ratio: 1;
+    max-width: 32rem;
+    justify-self: center;
+    place-items: center;
+  }
+
+  .symbol-orbit {
+    position: absolute;
+    border: 1px solid var(--color-line);
+    border-radius: 50%;
+  }
+
+  .symbol-orbit--outer {
+    inset: 0;
+    animation: breathe 16s ease-in-out infinite alternate;
+  }
+
+  .symbol-orbit--inner {
+    inset: 17%;
+    border-style: dashed;
+    transform: rotate(-16deg);
+    animation: rotate 36s linear infinite;
+  }
+
+  .logo-frame {
+    position: relative;
+    width: 78%;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    box-shadow: 0 2rem 5rem rgb(0 0 0 / 28%);
+  }
+
+  .logo-frame::after {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(229 217 187 / 7%);
+    content: "";
+    pointer-events: none;
+  }
+
+  .hero-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .symbol-caption {
+    position: absolute;
+    bottom: 7%;
+    color: var(--color-muted);
+    font-family: var(--font-display-en);
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .scroll-cue {
+    position: absolute;
+    bottom: 2rem;
+    left: calc(var(--page-gutter) - 0.5rem);
+    display: flex;
+    gap: 0.8rem;
+    min-width: 2rem;
+    padding: 0.5rem;
+    align-items: center;
+    color: var(--color-muted);
+    font-family: var(--font-display-en);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-decoration: none;
+    text-transform: uppercase;
+    writing-mode: vertical-rl;
+  }
+
+  .scroll-cue::after {
+    width: 1px;
+    height: 3rem;
+    background: var(--color-brass);
+    content: "";
+  }
+
+  .about-grid,
+  .philosophy-heading,
+  .members-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 8vw, 8rem);
+    align-items: start;
+  }
+
+  .about-copy > :first-child {
+    margin-top: 0;
+  }
+
+  .about-copy p,
+  .story-copy p {
+    color: var(--color-muted);
+  }
+
+  .about-copy strong {
+    color: var(--color-gold);
+    font-family: var(--font-display-en);
+    font-size: 1.1em;
+    font-weight: 600;
+  }
+
+  blockquote {
+    position: relative;
+    max-width: 57rem;
+    margin: clamp(5rem, 10vw, 9rem) auto;
+    padding: 2.5rem clamp(1rem, 5vw, 4rem);
+    border-block: 1px solid var(--color-line);
+    text-align: center;
+  }
+
+  blockquote::before {
+    position: absolute;
+    top: -2rem;
+    left: 50%;
+    color: var(--color-brass);
+    content: "“";
+    font-family: var(--font-display-en);
+    font-size: 5rem;
+    line-height: 1;
+    transform: translateX(-50%);
+  }
+
+  blockquote p {
+    margin: 0;
+    font-family: var(--font-display-zh);
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    line-height: 1.7;
+  }
+
+  blockquote cite {
+    display: block;
+    margin-top: 1rem;
+    color: var(--color-gold);
+    font-family: var(--font-display-en);
+    font-size: 0.8rem;
+    font-style: normal;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.18fr 0.72fr 1.1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    padding-top: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .story-index {
+    color: var(--color-brass);
+    font-family: var(--font-display-en);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 1;
+    opacity: 0.35;
+  }
+
+  .story-grid h3 {
+    max-width: 13ch;
+    margin: 1rem 0 0;
+    font-family: var(--font-display-zh);
+    font-size: clamp(1.65rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.55;
+  }
+
+  .story-copy > :first-child {
+    margin-top: 0;
+  }
+
+  .philosophy {
+    overflow: hidden;
+  }
+
+  .philosophy-lines {
+    position: absolute;
+    inset: 30% -20% -25% 25%;
+    opacity: 0.5;
+    transform: rotate(8deg);
+  }
+
+  .philosophy .site-shell {
+    position: relative;
+    z-index: 1;
+  }
+
+  .philosophy-heading .lead,
+  .members-heading .lead {
+    margin-top: 0.75rem;
+  }
+
+  .philosophy-list {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .philosophy-list article {
+    display: grid;
+    grid-template-columns: 0.18fr 1fr;
+    gap: 2rem;
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .philosophy-number,
+  .member-number {
+    color: var(--color-gold);
+    font-family: var(--font-display-en);
+    font-size: 0.85rem;
+    letter-spacing: 0.16em;
+  }
+
+  .philosophy-en {
+    margin: 0;
+    color: var(--color-gold);
+    font-family: var(--font-display-en);
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+
+  .philosophy-list h3 {
+    margin: 0.2rem 0 0.75rem;
+    font-family: var(--font-display-zh);
+    font-size: clamp(1.75rem, 3vw, 2.7rem);
+    font-weight: 600;
+  }
+
+  .philosophy-list article > div > :last-child {
+    max-width: var(--text-max);
+    margin-bottom: 0;
+    color: var(--color-muted);
+  }
+
+  .member-list {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .member-list article {
+    display: grid;
+    grid-template-columns: 0.15fr 0.55fr 1fr;
+    gap: clamp(1rem, 4vw, 4rem);
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    border-bottom: 1px solid var(--color-line);
+    align-items: start;
+  }
+
+  .member-name h3 {
+    margin: 0;
+    font-family: var(--font-display-zh);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 600;
+  }
+
+  .member-name p {
+    margin: 0.35rem 0 0;
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+  }
+
+  .member-description {
+    margin: 0;
+    color: var(--color-muted);
+  }
+
+  .member-note {
+    max-width: var(--text-max);
+    margin: 2rem 0 0 auto;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+
+  .contact {
+    overflow: hidden;
+    min-height: 75vh;
+    background:
+      radial-gradient(circle at 50% 70%, rgb(220 196 130 / 8%), transparent 35rem),
+      var(--color-charcoal);
+  }
+
+  .contact-lines {
+    position: absolute;
+    inset: 0 -10%;
+    opacity: 0.55;
+    transform: rotate(-6deg);
+  }
+
+  .contact-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .contact .section-label::before {
+    display: none;
+  }
+
+  .contact .display-title {
+    max-width: 15ch;
+  }
+
+  .contact .lead {
+    margin: 2rem auto 0;
+  }
+
+  .contact-button {
+    gap: 0.8rem;
+    margin-top: 2.5rem;
+  }
+
+  .contact-status {
+    margin-top: 2.5rem;
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.9rem;
+  }
+
+  .privacy-note {
+    max-width: 34rem;
+    margin: 1.25rem auto 0;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+  }
+
+  .footer {
+    padding-block: 3.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem 3rem;
+    align-items: end;
+  }
+
+  .footer p {
+    margin: 0;
+  }
+
+  .footer-name {
+    font-family: var(--font-display-zh);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-en,
+  .footer-grid > p {
+    color: var(--color-muted);
+    font-family: var(--font-display-en);
+    letter-spacing: 0.06em;
+  }
+
+  .footer-en {
+    margin-top: 0.2rem !important;
+    font-size: 0.8rem;
+  }
+
+  .copyright {
+    grid-column: 1 / -1;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.7rem;
+  }
+
+  @keyframes breathe {
+    to {
+      transform: scale(1.035);
+    }
+  }
+
+  @keyframes rotate {
+    to {
+      transform: rotate(344deg);
+    }
+  }
+
+  @media (max-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-symbol {
+      position: absolute;
+      z-index: 0;
+      right: -12%;
+      bottom: -20%;
+      width: 60vw;
+      min-width: 25rem;
+      opacity: 0.32;
+    }
+
+    .about-grid,
+    .philosophy-heading,
+    .members-heading {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .story-grid {
+      grid-template-columns: 0.18fr 0.82fr;
+    }
+
+    .story-copy {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .hero {
+      min-height: 100svh;
+      padding-top: 7rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.85rem, 14vw, 4.5rem);
+    }
+
+    .hero-intro {
+      max-width: 31rem;
+    }
+
+    .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .hero-symbol {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      width: min(100%, 25rem);
+      min-width: 0;
+      margin: 1rem auto 0;
+      opacity: 1;
+    }
+
+    .hero-grid {
+      gap: 2rem;
+    }
+
+    .scroll-cue {
+      display: none;
+    }
+
+    .story-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .story-index {
+      font-size: 3.5rem;
+    }
+
+    .story-copy {
+      grid-column: auto;
+    }
+
+    .philosophy-list article {
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.75rem;
+    }
+
+    .member-list article {
+      grid-template-columns: 2.5rem 1fr;
+      gap: 0.75rem;
+    }
+
+    .member-description {
+      grid-column: 2;
+    }
+
+    .footer-grid {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+  }
+</style>

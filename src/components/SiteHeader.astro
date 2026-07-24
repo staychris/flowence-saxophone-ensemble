@@ -1,0 +1,224 @@
+---
+import { navigation, site } from "../data/site";
+---
+
+<header class="site-header" data-header>
+  <div class="site-shell header-inner">
+    <a class="brand" href="#top" aria-label={`${site.name}，回到首頁`}>
+      <span class="brand-mark" aria-hidden="true">洄</span>
+      <span class="brand-name">
+        <strong>{site.shortName}</strong>
+        <small>{site.englishName}</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-navigation"
+      data-menu-toggle
+    >
+      <span class="sr-only">開啟主選單</span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </button>
+
+    <nav id="primary-navigation" class="navigation" aria-label="主選單" data-navigation>
+      {
+        navigation.map((item) => (
+          <a href={item.href}>
+            <span>{item.label}</span>
+            <small>{item.englishLabel}</small>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    z-index: 50;
+    inset: 0 0 auto;
+    border-bottom: 1px solid transparent;
+    background: linear-gradient(to bottom, rgb(37 36 31 / 88%), transparent);
+    transition:
+      background-color 300ms ease,
+      border-color 300ms ease,
+      backdrop-filter 300ms ease;
+  }
+
+  .site-header.is-scrolled {
+    border-color: var(--color-line);
+    background: rgb(37 36 31 / 90%);
+    backdrop-filter: blur(14px);
+  }
+
+  .header-inner {
+    display: flex;
+    min-height: 5.25rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .brand {
+    display: inline-flex;
+    gap: 0.8rem;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 1px solid var(--color-brass);
+    place-items: center;
+    color: var(--color-gold);
+    font-family: var(--font-display-zh);
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+
+  .brand-name {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .brand-name strong {
+    font-family: var(--font-display-zh);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-name small {
+    margin-top: 0.25rem;
+    color: var(--color-muted);
+    font-family: var(--font-display-en);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+  }
+
+  .navigation {
+    display: flex;
+    gap: clamp(1rem, 2.5vw, 2.4rem);
+    align-items: center;
+  }
+
+  .navigation a {
+    display: grid;
+    padding-block: 0.55rem;
+    color: var(--color-ivory);
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .navigation a::after {
+    width: 0;
+    height: 1px;
+    margin: 0.35rem auto 0;
+    background: var(--color-gold);
+    content: "";
+    transition: width 280ms ease;
+  }
+
+  .navigation a:hover::after {
+    width: 100%;
+  }
+
+  .navigation span {
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+  }
+
+  .navigation small {
+    color: var(--color-muted);
+    font-family: var(--font-display-en);
+    font-size: 0.67rem;
+    letter-spacing: 0.08em;
+  }
+
+  .menu-toggle {
+    display: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    padding: 0.75rem;
+    color: inherit;
+    background: transparent;
+  }
+
+  .menu-toggle span:not(.sr-only) {
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-block: 0.35rem;
+    background: currentColor;
+    transition: transform 250ms ease;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 52rem) {
+    .menu-toggle {
+      display: block;
+    }
+
+    .menu-toggle[aria-expanded="true"] span:not(.sr-only):first-of-type {
+      transform: translateY(0.2rem) rotate(45deg);
+    }
+
+    .menu-toggle[aria-expanded="true"] span:not(.sr-only):last-of-type {
+      transform: translateY(-0.2rem) rotate(-45deg);
+    }
+
+    .navigation {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      left: 0;
+      display: grid;
+      gap: 0;
+      padding: 1rem var(--page-gutter) 1.5rem;
+      border-bottom: 1px solid var(--color-line);
+      background: rgb(37 36 31 / 98%);
+      transform: translateY(-0.5rem);
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 220ms ease,
+        transform 220ms ease,
+        visibility 220ms;
+    }
+
+    .navigation.is-open {
+      transform: none;
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .navigation a {
+      display: flex;
+      gap: 0.8rem;
+      padding-block: 0.85rem;
+      border-bottom: 1px solid var(--color-line);
+      align-items: baseline;
+      text-align: left;
+    }
+
+    .navigation a::after {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1F1F1A"/>
+  <circle cx="930" cy="315" r="205" fill="none" stroke="#AA8E4D" stroke-opacity=".35"/>
+  <circle cx="930" cy="315" r="142" fill="none" stroke="#D2B66F" stroke-opacity=".2" stroke-dasharray="6 9"/>
+  <g fill="none" stroke="#AA8E4D" stroke-opacity=".2">
+    <path d="M-20 510C220 330 340 650 585 455C780 300 850 405 1220 120"/>
+    <path d="M-20 535C220 355 340 675 585 480C780 325 850 430 1220 145"/>
+    <path d="M-20 560C220 380 340 700 585 505C780 350 850 455 1220 170"/>
+  </g>
+  <text x="110" y="145" fill="#D2B66F" font-family="serif" font-size="26" letter-spacing="6">FLOWENCE SAXOPHONE ENSEMBLE</text>
+  <text x="110" y="295" fill="#E5D9BB" font-family="serif" font-size="76" font-weight="600">讓記憶，</text>
+  <text x="110" y="400" fill="#E5D9BB" font-family="serif" font-size="76" font-weight="600">在聲音裡流動。</text>
+  <text x="110" y="485" fill="#D2B66F" font-family="serif" font-size="34" font-style="italic">Where Memories Flow Through Sound.</text>
+  <text x="930" y="355" fill="#D2B66F" font-family="serif" font-size="125" text-anchor="middle">洄</text>
+</svg>

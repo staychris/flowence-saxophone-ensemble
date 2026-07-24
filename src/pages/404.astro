@@ -1,0 +1,36 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="找不到頁面｜洄想 Flowence" noindex>
+  <main class="not-found">
+    <p class="eyebrow">404 · Page Not Found</p>
+    <h1>這段聲音，尚未在這裡響起。</h1>
+    <p>頁面可能已移動，或網址輸入有誤。</p>
+    <a class="button" href={import.meta.env.BASE_URL}>回到首頁</a>
+  </main>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: grid;
+    min-height: 100svh;
+    padding: var(--page-gutter);
+    place-content: center;
+    justify-items: start;
+  }
+
+  h1 {
+    max-width: 13ch;
+    margin: 1rem 0;
+    font-family: var(--font-display-zh);
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  p:not(.eyebrow) {
+    margin: 0 0 2rem;
+    color: var(--color-muted);
+  }
+</style>
