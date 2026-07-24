@@ -10,14 +10,23 @@ test("首頁主要內容與導覽可用", async ({ page }) => {
   await expect(page.getByRole("heading", { name: /共同的聲音/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /三種人生軌跡/ })).toBeVisible();
   await expect(page.getByRole("heading", { name: /讓下一段聲音/ })).toBeVisible();
+
+  await expect(page.locator("main > section")).toHaveCount(5);
+  const sectionIds = await page.locator("main > section").evaluateAll((sections) =>
+    sections.map((section) => section.id),
+  );
+  expect(sectionIds).toEqual(["top", "about", "members", "philosophy", "contact"]);
 });
 
 test("聯絡入口連至已發布的 Google 表單", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("link", { name: "開啟聯絡表單" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "洽詢演出與合作" })).toHaveAttribute(
     "href",
     /^https:\/\/docs\.google\.com\/forms\/d\/e\/.+\/viewform$/,
+  );
+  await expect(page.locator(".privacy-note")).toHaveText(
+    "表單由 Google Forms 提供；所填資料僅用於評估與回覆合作提案。",
   );
 });
 
@@ -26,18 +35,33 @@ test("團員英文名、角色與待確認說明正確", async ({ page }) => {
 
   const memberCards = page.locator("#members .member-list article");
   await expect(memberCards.nth(0)).toContainText(
-    "黃建益Johnny團長高音、中音、次中音、上低音薩克斯風",
+    "黃建益Johnny團長使用樂器高音、中音、次中音、上低音薩克斯風",
   );
   await expect(memberCards.nth(0)).toContainText("薩克鐵人");
   await expect(memberCards.nth(1)).toContainText(
-    "林奇蓉Chelsea團員高音、中音、次中音、上低音薩克斯風",
+    "林奇蓉Chelsea團員使用樂器高音、中音、次中音、上低音薩克斯風",
   );
+  await expect(memberCards.nth(1)).toContainText("自 2023 年上半年起跟隨黃建益");
+  await expect(memberCards.nth(1)).toContainText("音樂以外有自己的正職工作");
   await expect(memberCards.nth(1)).toContainText("開放、多元而充滿探索精神");
-  await expect(memberCards.nth(2)).toContainText("郭品成Chris團員中音、上低音薩克斯風");
-  await expect(memberCards.nth(2)).toContainText("投入洄想最單純，也最珍貴的理由");
-  await expect(page.locator(".member-note")).toHaveText(
-    "演奏聲部與完整簡介，將由團員本人確認後更新。",
+  await expect(memberCards.nth(2)).toContainText(
+    "郭品成Chris團員使用樂器中音、上低音薩克斯風",
   );
+  await expect(memberCards.nth(2)).toContainText("自 2023 年下半年起");
+  await expect(memberCards.nth(2)).toContainText("於 2026 年 6 月開始跟隨黃建益");
+  await expect(memberCards.nth(2)).toContainText("真實而踏實的聲音視角");
+  await expect(memberCards.nth(2)).toContainText("這也是投入洄想最單純、最珍貴的理由");
+  await expect(page.locator(".member-note")).toHaveText(
+    "本頁使用樂器與人物介紹已完成初步查證，仍為編輯初稿，待團員本人覆核後調整。",
+  );
+});
+
+test("SEO 摘要使用目前的樂團定位", async ({ page }) => {
+  await page.goto("/");
+
+  const description = page.locator('meta[name="description"]');
+  await expect(description).toHaveAttribute("content", /不同音樂養成與人生軌跡/);
+  await expect(description).not.toHaveAttribute("content", /音樂愛好者/);
 });
 
 test("頁面沒有水平溢出", async ({ page }) => {
