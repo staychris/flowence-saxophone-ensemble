@@ -25,9 +25,16 @@ test("團員英文名、角色與待確認說明正確", async ({ page }) => {
   await page.goto("/");
 
   const memberCards = page.locator("#members .member-list article");
-  await expect(memberCards.nth(0)).toContainText("黃建益Johnny團長");
-  await expect(memberCards.nth(1)).toContainText("林奇蓉Chelsea團員");
-  await expect(memberCards.nth(2)).toContainText("郭品成Chris團員");
+  await expect(memberCards.nth(0)).toContainText(
+    "黃建益Johnny團長高音、中音、次中音、上低音薩克斯風",
+  );
+  await expect(memberCards.nth(0)).toContainText("薩克鐵人");
+  await expect(memberCards.nth(1)).toContainText(
+    "林奇蓉Chelsea團員高音、中音、次中音、上低音薩克斯風",
+  );
+  await expect(memberCards.nth(1)).toContainText("開放、多元而充滿探索精神");
+  await expect(memberCards.nth(2)).toContainText("郭品成Chris團員中音、上低音薩克斯風");
+  await expect(memberCards.nth(2)).toContainText("投入洄想最單純，也最珍貴的理由");
   await expect(page.locator(".member-note")).toHaveText(
     "演奏聲部與完整簡介，將由團員本人確認後更新。",
   );

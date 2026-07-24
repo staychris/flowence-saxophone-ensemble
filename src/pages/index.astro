@@ -16,6 +16,7 @@ const structuredData = {
     "@type": "Person",
     name: member.name,
     alternateName: member.englishName,
+    description: member.description.join(" "),
   })),
 };
 ---
@@ -158,14 +159,17 @@ const structuredData = {
             members.map((member) => (
               <article data-reveal>
                 <span class="member-number">{member.number}</span>
-                <div class="member-name">
+                <div class="member-summary">
                   <h3>
                     {member.name}
                     <span>{member.englishName}</span>
                   </h3>
-                  <p>{member.role}</p>
+                  <p class="member-role">{member.role}</p>
+                  <p class="member-instruments">{member.instruments}</p>
                 </div>
-                <p class="member-description">{member.description}</p>
+                <div class="member-description">
+                  {member.description.map((paragraph) => <p>{paragraph}</p>)}
+                </div>
               </article>
             ))
           }
@@ -584,21 +588,23 @@ const structuredData = {
 
   .member-list article {
     display: grid;
-    grid-template-columns: 0.15fr 0.55fr 1fr;
-    gap: clamp(1rem, 4vw, 4rem);
-    padding-block: clamp(2rem, 5vw, 3.5rem);
+    grid-template-columns: 3rem minmax(15rem, 0.62fr) minmax(0, 1.38fr);
+    gap: clamp(1.25rem, 3.5vw, 3.5rem);
+    padding-block: clamp(3rem, 6vw, 5rem);
     border-bottom: 1px solid var(--color-line);
     align-items: start;
   }
 
-  .member-name h3 {
+  .member-summary h3 {
     margin: 0;
     font-family: var(--font-display-zh);
     font-size: clamp(1.6rem, 3vw, 2.6rem);
     font-weight: 600;
+    line-height: 1.35;
   }
 
-  .member-name h3 span {
+  .member-summary h3 span {
+    display: inline-block;
     margin-left: 0.45rem;
     color: var(--color-gold);
     font-family: var(--font-display-en);
@@ -607,16 +613,30 @@ const structuredData = {
     letter-spacing: 0.02em;
   }
 
-  .member-name p {
-    margin: 0.35rem 0 0;
+  .member-role {
+    margin: 0.85rem 0 0;
     color: var(--color-gold);
     font-size: 0.85rem;
-    letter-spacing: 0.08em;
+    font-weight: 600;
+    letter-spacing: 0.12em;
   }
 
-  .member-description {
+  .member-instruments {
+    max-width: 22rem;
+    margin: 0.65rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .member-description p {
+    max-width: 52rem;
     margin: 0;
     color: var(--color-muted);
+  }
+
+  .member-description p + p {
+    margin-top: 1.2rem;
   }
 
   .member-note {
@@ -763,6 +783,15 @@ const structuredData = {
     }
 
     .story-copy {
+      grid-column: 2;
+    }
+
+    .member-list article {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+      gap: 1rem 1.5rem;
+    }
+
+    .member-description {
       grid-column: 2;
     }
   }
